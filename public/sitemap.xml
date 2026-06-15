@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Basic sitemap structure. Replace the loc placeholders with the production
+  domain and add <lastmod> entries when the site is deployed.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.clevercrowconsulting.com/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.clevercrowconsulting.com/services</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.clevercrowconsulting.com/portfolio</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.clevercrowconsulting.com/about</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.clevercrowconsulting.com/contact</loc>
+    <priority>0.6</priority>
+  </url>
+</urlset>
