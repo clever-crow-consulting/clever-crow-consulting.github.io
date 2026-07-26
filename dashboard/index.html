@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Resource &amp; Project Allocation Dashboard — Clever Crow Consulting</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<header class="dash-header">
+  <h1>Resource &amp; Project Allocation Dashboard</h1>
+  <p class="subtitle">Track open projects, AI model/token inventory, and available human hours &mdash; then get a recommended allocation.</p>
+  <p class="private-note">Internal tool. Data is stored only in this browser (localStorage) &mdash; use Export/Import to back it up or move it to another device.</p>
+</header>
+
+<main>
+
+  <section id="allocation" class="card">
+    <h2>Recommended Allocation</h2>
+    <div id="allocation-output"></div>
+  </section>
+
+  <section id="capacity" class="card">
+    <h2>Human Capacity</h2>
+    <form id="capacity-form" class="inline-form">
+      <label>Name
+        <input type="text" id="cap-name" placeholder="e.g. Elwood">
+      </label>
+      <label>Hours available this week
+        <input type="number" id="cap-hours" min="0" step="0.5" placeholder="e.g. 20">
+      </label>
+      <button type="submit">Save</button>
+    </form>
+  </section>
+
+  <section id="models" class="card">
+    <h2>Model &amp; Token Inventory</h2>
+    <table id="models-table">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Capability rank<br><span class="hint">1 = most capable</span></th>
+          <th>Token limit / period</th>
+          <th>Tokens used</th>
+          <th>Remaining</th>
+          <th>Refresh cadence</th>
+          <th>Last refresh</th>
+          <th>Next refresh</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="models-tbody"></tbody>
+    </table>
+    <form id="model-form" class="grid-form">
+      <input type="text" id="m-name" placeholder="Model name (e.g. Claude Opus 5)" required>
+      <input type="number" id="m-rank" placeholder="Capability rank (1=best)" min="1" step="1" required>
+      <input type="number" id="m-limit" placeholder="Token limit / period" min="0" required>
+      <input type="number" id="m-used" placeholder="Tokens used so far" min="0" value="0">
+      <select id="m-cadence">
+        <option value="daily">Refreshes daily</option>
+        <option value="weekly" selected>Refreshes weekly</option>
+        <option value="monthly">Refreshes monthly</option>
+        <option value="custom">Refreshes every N days</option>
+      </select>
+      <input type="number" id="m-custom-days" placeholder="N days (if custom)" min="1" step="1">
+      <input type="date" id="m-last-refresh" title="Last refresh date">
+      <button type="submit">Add model</button>
+    </form>
+  </section>
+
+  <section id="projects" class="card">
+    <h2>Open Projects</h2>
+    <table id="projects-table">
+      <thead>
+        <tr>
+          <th>Project</th>
+          <th>Status</th>
+          <th>Priority</th>
+          <th>Complexity</th>
+          <th>Due date</th>
+          <th>Hours needed</th>
+          <th>Tokens needed (est.)</th>
+          <th>Next action</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="projects-tbody"></tbody>
+    </table>
+    <form id="project-form" class="grid-form">
+      <input type="text" id="p-name" placeholder="Project name" required>
+      <select id="p-status">
+        <option value="Active" selected>Active</option>
+        <option value="Blocked">Blocked</option>
+        <option value="Paused">Paused</option>
+        <option value="Done">Done</option>
+      </select>
+      <select id="p-priority">
+        <option value="High">High priority</option>
+        <option value="Medium" selected>Medium priority</option>
+        <option value="Low">Low priority</option>
+      </select>
+      <select id="p-complexity">
+        <option value="High">High complexity</option>
+        <option value="Medium" selected>Medium complexity</option>
+        <option value="Low">Low complexity</option>
+      </select>
+      <input type="date" id="p-due" title="Due date (optional)">
+      <input type="number" id="p-hours" placeholder="Hours needed" min="0" step="0.5">
+      <input type="number" id="p-tokens" placeholder="Tokens needed (est.)" min="0">
+      <input type="text" id="p-next-action" placeholder="Next action">
+      <button type="submit">Add project</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Backup</h2>
+    <button id="export-btn">Export data (JSON)</button>
+    <label class="file-btn">
+      Import data (JSON)
+      <input type="file" id="import-input" accept="application/json">
+    </label>
+    <button id="load-example-btn">Load example data</button>
+    <button id="clear-btn" class="danger">Clear all data</button>
+  </section>
+
+</main>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
